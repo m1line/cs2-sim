@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CS2 Mobile Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-image"></div>
+    <div class="container">
+        <div class="header">
+            <span id="coins">Монеты: 0</span>
+            <h1 style="font-size: 1.2em;">CS2 SIM</h1>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn" onclick="showTab('shopArea')">Магазин</button>
+            <button class="tab-btn" onclick="showTab('inventoryArea')">Инвентарь</button>
+            <button class="tab-btn" onclick="showTab('tapArea')">Кликер</button>
+        </div>
+
+        <div id="shopArea" class="tab hidden">
+            <div id="cases-shop" class="inventory-grid"></div>
+        </div>
+
+        <div id="inventoryArea" class="tab">
+            <p>Активен: <span id="equipped-item" style="color: #00ff00;">Нет</span></p>
+            <h3>Кейсы</h3>
+            <div id="inventory-list-cases" class="inventory-grid"></div>
+            <h3>Скины</h3>
+            <div id="inventory-list-skins" class="inventory-grid"></div>
+        </div>
+
+        <div id="tapArea" class="tab hidden">
+            <div class="tap-container">
+                <div class="tap-circle" onclick="tap()">
+                    <img src="images/kilowatt_case.png" alt="Case">
+                </div>
+                <p style="margin-top:15px; color:#888;">Кликай, чтобы заработать!</p>
+            </div>
+        </div>
+
+        <div id="openingModal" class="modal">
+            <div class="modal-content">
+                <div class="roller-wrapper">
+                    <div class="items" id="items-container"></div>
+                    <div class="indicator"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Звуковые файлы -->
+    <audio id="spin-start-sound" src="sounds/spin_start.mp3" preload="auto"></audio>
+    <audio id="spin-loop-sound" src="sounds/spin_loop.mp3" preload="auto"></audio>
+    <audio id="spin-stop-sound" src="sounds/spin_stop.mp3" preload="auto"></audio>
+    <audio id="click-sound" src="sounds/click.mp3" preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
